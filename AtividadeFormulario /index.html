@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscrição evento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Inscrição no evento</h1>
+        <form id="Inscrição">
+            <p>
+                <label for="nome"> Nome: </label>
+                <input id="nome" type="text"/>
+            </p>
+        
+        <!-- VOCÊ ADICIONA EMAIL, SENHA, TERMOS E O BOTÃO AQUI -->
+            <p>
+                <label for="email">Email:</label>
+                <input id="email" type="email"/>
+            </p>
+
+            <p>
+                <label for="senha">Senha:</label>
+                <input id="senha" type="password"/>
+            </p>
+
+            <p>
+                <label><input id="aceito" type="checkbox"/> Aceito os termos</label>
+            </p>
+
+            <button type="submit"> Enviar </button>
+
+
+        <p id="aviso"></p><!-- Não apague: é onde as mensagem aparecerão-->
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
