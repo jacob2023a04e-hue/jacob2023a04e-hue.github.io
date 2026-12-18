@@ -35,9 +35,11 @@
     }
 
     async function buscarClima() {
-      document.getElementById("status").innerText = "Atualizando...";
-      const resposta = await fetch("http://127.0.0.1:8000/clima");
+      const resposta = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-9.6658&longitude=-35.7353&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=America%2FMaceio");
       const dados = await resposta.json();
+      const atual = dados.current;
+  // aí você usa atual.temperature_2m, atual.relative_humidity_2m...
+    };
 
       const [emoji, desc] = traduzirCodigo(dados.codigo);
 
