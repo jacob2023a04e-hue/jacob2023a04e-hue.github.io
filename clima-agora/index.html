@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Clima Agora</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 60px; transition: background 0.5s; }
+    .card { background: white; display: inline-block; padding: 35px 45px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    h1 { font-size: 65px; margin: 5px; }
+    #icone { font-size: 80px; }
+    button { padding: 12px 25px; font-size: 16px; cursor: pointer; border: none; border-radius: 10px; background: #007bff; color: white; }
+    #status { font-size: 13px; color: #666; margin-top: 10px; }
+  </style>
+</head>
+<body id="fundo">
+  <div class="card">
+    <div id="icone">☀️</div>
+    <h2 id="descricao">Carregando...</h2>
+    <h2>Clima em <span id="cidade">Maceió</span></h2>
+    <h1><span id="temp">--</span>°C</h1>
+    <p>Umidade: <span id="umidade">--</span>% | Vento: <span id="vento">--</span> km/h</p>
+    <button onclick="buscarClima()">Atualizar Agora</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    function traduzirCodigo(codigo) {
+      if (codigo === 0) return ["☀️", "Céu Limpo"];
+      if (codigo <= 2) return ["🌤️", "Parcialmente Nublado"];
+      if (codigo <= 3) return ["☁️", "Nublado"];
+      if (codigo <= 67) return ["🌧️", "Chuva"];
+      if (codigo >= 71 && codigo <= 77) return ["❄️", "Neve"];
+      if (codigo >= 95) return ["⛈️", "Tempestade"];
+      return ["🌡️", "Tempo instável"];
+    }
+
+    async function buscarClima() {
+      document.getElementById("status").innerText = "Atualizando...";
+      const resposta = await fetch("http://127.0.0.1:8000/clima");
+      const dados = await resposta.json();
+
+      const [emoji, desc] = traduzirCodigo(dados.codigo);
+
+      document.getElementById("icone").innerText = emoji;
+      document.getElementById("descricao").innerText = desc;
+      document.getElementById("cidade").innerText = dados.cidade;
+      document.getElementById("temp").innerText = dados.temperatura;
+      document.getElementById("umidade").innerText = dados.umidade;
+      document.getElementById("vento").innerText = dados.vento;
+      document.getElementById("status").innerText = "Última atualização: " + new Date().toLocaleTimeString();
+
+      // Muda a cor do fundo conforme a temperatura
+      const fundo = document.getElementById("fundo");
+      if (dados.temperatura >= 30) fundo.style.background = "#ff9a3c";
+      else if (dados.temperatura >= 25) fundo.style.background = "#ffe08a";
+      else if (dados.temperatura >= 20) fundo.style.background = "#a8e6ff";
+      else fundo.style.background = "#a8c0ff";
+    }
+
+    buscarClima();
+    // Atualiza sozinho a cada 5 minutos
+    setInterval(buscarClima, 300000);
+  </script>
+</body>
+</html>
